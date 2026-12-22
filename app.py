@@ -13,24 +13,16 @@ from init_db import initialize_database
 initialize_database()
 @app.after_request
 def add_cors_headers(response):
-    origin = request.headers.get("Origin")
-
-    allowed_origins = [
-        "http://127.0.0.1:5500",
-        "http://localhost:5500"
+    response.headers["Access-Control-Allow-Origin"] = (
         "https://campusbite-frontend-kceq.onrender.com"
-    ]
-
-    if origin in allowed_origins:
-        response.headers["Access-Control-Allow-Origin"] = origin
-        response.headers["Access-Control-Allow-Headers"] = (
-            "Content-Type, Authorization"
-        )
-        response.headers["Access-Control-Allow-Methods"] = (
-            "GET, POST, PUT, DELETE, OPTIONS"
-        )
-        response.headers["Vary"] = "Origin"
-
+    )
+    response.headers["Access-Control-Allow-Headers"] = (
+        "Content-Type, Authorization"
+    )
+    response.headers["Access-Control-Allow-Methods"] = (
+        "GET, POST, PUT, DELETE, OPTIONS"
+    )
+    response.headers["Vary"] = "Origin"
     return response
 
 def hash_password(password):
