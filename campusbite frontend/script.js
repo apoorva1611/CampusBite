@@ -13,7 +13,7 @@ let examPhase = "focus";
 
 const money = n => "₹" + Number(n).toLocaleString("en-IN");
 
-const API_BASE = "https://campusbite-z1cj.onrender.com";
+const API_BASE = "https://campusbite-api-botb.onrender.com";
 
 let authToken = sessionStorage.getItem("cbToken") || "";
 let currentStudent = JSON.parse(
