@@ -1,0 +1,25 @@
+
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.DS_Store
+
+*.zip
+app_backup.py
+database_backup.py
+CampusBite_Handover/
+
+# Local databases - never upload
+data/*.db
+data/*.sqlite3
+*.sqlite3
+
+campusbite frontend/campusbite frontend/
+campusbite frontend/node
+campusbite frontend/script.jss
+seed.py
+view_foods.py

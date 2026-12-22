@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusBite - Student Food Club</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🍊 CampusBite</h1>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#menu">Food Menu</a>
+        <a href="#budget">Budget</a>
+        <a href="#group">Group Order</a>
+        <a href="#rewards">Rewards</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div>
+        <p class="tag">YOUR CAMPUS FOOD COMPANION</p>
+        <h2>Big Cravings.<br><span>Smart Choices.</span></h2>
+        <p>Discover delicious food, save money and enjoy campus life with friends.</p>
+        <a class="btn" href="#menu">Explore Food ↗</a>
+    </div>
+    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900" alt="Healthy food bowl">
+</section>
+
+<section id="menu">
+    <h2>Explore Popular Food 🍔</h2>
+    <input id="search" placeholder="Search food..." oninput="searchFood()">
+    <div class="cards" id="foodCards">
+        <p>Loading menu...</p>
+    </div>
+    <div class="cart">
+        <h3>🛒 My Basket</h3>
+        <div id="cartItems">No items added.</div>
+        <h3 id="cartTotal">Total: ₹0</h3>
+
+        <button onclick="placeCampusOrder()">
+            🛍️ Place Demo Order (No Payment)
+        </button>
+
+        <p id="orderMessage" aria-live="polite"></p>
+        <p class="note">This records a sample order in your account. Payment processing is not available.</p>
+    </div>
+</section>
+
+<section id="orderHistory">
+    <h2>📦 My Order History</h2>
+    <button onclick="loadOrderHistory()">View My Orders</button>
+    <div id="orderHistoryList">
+        Your previous orders will appear here.
+    </div>
+</section>
+
+
+<section id="budget" class="soft">
+    <h2>💰 Smart Budget Planner</h2>
+    <div class="panel">
+        <label for="dailyBudget">Daily Budget (₹)</label>
+        <input type="number" id="dailyBudget" min="1" step="0.01" placeholder="Enter daily budget">
+        <button onclick="setBudget()">Set Budget</button>
+        <div class="stats">
+            <div><small>Budget</small><h3 id="budgetDisplay">₹0</h3></div>
+            <div><small>Spent Today</small><h3 id="spentDisplay">₹0</h3></div>
+            <div><small>Remaining Today</small><h3 id="remainingDisplay">₹0</h3></div>
+        </div>
+        <p id="budgetMessage" aria-live="polite">Log in to set a daily budget and track today's orders.</p>
+    </div>
+</section>
+
+
+<section id="group">
+    <h2>👯 Smart Group Ordering</h2>
+
+    <div class="panel">
+        <button onclick="createGroup()">
+            Create Group
+        </button>
+
+        <h3 id="groupTitle">Your group is waiting!</h3>
+
+        <p>
+            Group Code:
+            <strong id="groupCodeDisplay">Not created</strong>
+        </p>
+
+        <label for="memberName">Join with a group code</label>
+        <input id="memberName" placeholder="Enter group code">
+
+        <button onclick="joinGroup()">
+            Join Group
+        </button>
+
+        <button onclick="loadGroupSummary()">
+            Refresh Members
+        </button>
+
+        <p id="memberCount">0 members</p>
+        <ul id="memberList"></ul>
+
+        <hr>
+
+        <h3>Shared Order Summary</h3>
+        <div id="groupOrderSummary" aria-live="polite">No items added yet.</div>
+
+        <button onclick="placeGroupOrder()">
+            🛍️ Place Group Demo Order
+        </button>
+
+        <p id="groupOrderMessage"></p>
+
+        <p class="note">
+            Group checkout records a separate sample order for each member's selected items; payment is not split or processed.
+        </p>
+    </div>
+</section>
+
+<section id="rewards" class="soft">
+    <h2>🏆 Campus Rewards</h2>
+    <div class="panel">
+        <h3>Your Points: <span id="points">0</span></h3>
+        <p id="rewardMessage" aria-live="polite">Points are earned automatically from placed orders.</p>
+        <h3>Redeem Rewards</h3>
+        <p>Redemption is unavailable because the backend has no redemption API.</p>
+        <h3>📜 Reward Transaction History</h3>
+        <div id="rewardHistory">
+            Login to view your reward history.
+        </div>
+    </div>
+</section>
+
+<section id="zeroWaste">
+    <h2>♻️ Zero-Waste Deals</h2>
+    <p class="note">Sample deals only. Claims are saved in this browser and do not place an order.</p>
+    <div class="cards">
+        <div class="card"><h3>🍕 Veg Pizza</h3><p>₹120 <del>₹200</del></p><button data-deal-id="veg-pizza" onclick="claimDeal('veg-pizza')">Claim Deal</button></div>
+        <div class="card"><h3>🍔 Cheese Burger</h3><p>₹90 <del>₹150</del></p><button data-deal-id="cheese-burger" onclick="claimDeal('cheese-burger')">Claim Deal</button></div>
+        <div class="card"><h3>🍛 Veg Biryani</h3><p>₹110 <del>₹180</del></p><button data-deal-id="veg-biryani" onclick="claimDeal('veg-biryani')">Claim Deal</button></div>
+    </div>
+    <p>Deals claimed: <span id="claimedCount">0</span></p>
+</section>
+
+<section id="combo" class="soft">
+    <h2>🍱 Smart Combo Builder</h2>
+    <div class="panel">
+        <label for="comboBudget">Your meal budget (₹)</label>
+        <input type="number" id="comboBudget" min="1" step="0.01" placeholder="Your meal budget">
+        <div class="combo-options" id="comboOptions" aria-live="polite">Loading menu items...</div>
+        <button onclick="buildCombo()">Build My Combo</button>
+        <div id="comboResult" aria-live="polite">Select your food to begin.</div>
+    </div>
+</section>
+
+<section id="mood">
+    <h2>😊 Food Mood Match</h2>
+    <div class="panel">
+        <p>How are you feeling today?</p>
+        <button onclick="showMood('happy')">😄 Happy</button>
+        <button onclick="showMood('tired')">😴 Tired</button>
+        <button onclick="showMood('stressed')">😵 Stressed</button>
+        <button onclick="showMood('focused')">🧠 Focused</button>
+        <h3 id="moodResult" aria-live="polite">Choose your mood!</h3>
+    </div>
+</section>
+
+<section id="poll" class="soft">
+    <h2>📣 Campus Food Poll</h2>
+    <div class="panel">
+        <p>What's your favourite campus food?</p>
+        <button onclick="vote('Biryani')">🍛 Biryani</button>
+        <button onclick="vote('Dosa')">🥞 Dosa</button>
+        <button onclick="vote('Pizza')">🍕 Pizza</button>
+        <button onclick="vote('Burger')">🍔 Burger</button>
+        <p class="note">Demo poll: votes are stored in this browser, not shared across students.</p>
+        <p id="pollResult" aria-live="polite">Cast your vote!</p>
+    </div>
+</section>
+
+<section id="exam">
+    <h2>📚 Exam Mode</h2>
+    <div class="panel">
+        <p>Need to focus on your studies?</p>
+        <div id="examTimer" class="exam-timer" aria-live="polite">25:00</div>
+        <button id="examModeToggle" onclick="examMode()">Start Focus Session</button>
+        <button onclick="resetExamMode()">Reset</button>
+        <h3 id="examMessage" aria-live="polite">A 25-minute focus session followed by a 5-minute break.</h3>
+    </div>
+</section>
+
+<!-- CAMPUSBITE PROJECT IMPACT SECTION -->
+<section id="project-impact" class="impact-section">
+
+    <div class="impact-heading">
+        <span class="tag">WHY CAMPUSBITE?</span>
+        <h2>Making Campus Food Smarter ❤️</h2>
+        <p>Affordable food, easier ordering and a better campus food experience.</p>
+    </div>
+
+    <!-- STUDENT PROBLEMS -->
+    <div class="impact-grid">
+
+        <div class="impact-card">
+            <div class="impact-icon">💰</div>
+            <h3>Limited Student Budget</h3>
+            <p>Students need affordable meals without spending too much money every day.</p>
+        </div>
+
+        <div class="impact-card">
+            <div class="impact-icon">👥</div>
+            <h3>Difficult Group Orders</h3>
+            <p>Friends often struggle to coordinate food choices and shared orders.</p>
+        </div>
+
+        <div class="impact-card">
+            <div class="impact-icon">🍱</div>
+            <h3>Food Waste</h3>
+            <p>Unsold food can be offered at discounts to help reduce food waste.</p>
+        </div>
+
+    </div>
+
+    <!-- SMART RECOMMENDATIONS -->
+    <div class="recommendation-box">
+        <div>
+            <span class="tag">SMART FEATURE</span>
+            <h2>Find Food Within Your Budget ✨</h2>
+            <p>Enter your budget and discover affordable food choices.</p>
+
+            <input type="number" id="recommendBudget"
+                   placeholder="Enter your budget (₹)">
+
+            <button onclick="recommendFood()">Find My Food</button>
+
+            <div id="recommendResult" aria-live="polite">
+                Your food recommendations will appear here.
+            </div>
+        </div>
+    </div>
+
+    <!-- SWIGGY BUSINESS VALUE -->
+    <div class="business-impact">
+        <span class="tag">BUSINESS OPPORTUNITY</span>
+        <h2>How CampusBite Benefits Swiggy 🚀</h2>
+
+        <div class="business-grid">
+
+            <div>
+                <h3>📈 More Orders</h3>
+                <p>Encourages students to order food more frequently.</p>
+            </div>
+
+            <div>
+                <h3>👫 Group Ordering</h3>
+                <p>Encourages combined orders among college friends.</p>
+            </div>
+
+            <div>
+                <h3>⭐ Customer Loyalty</h3>
+                <p>Rewards motivate students to return and order again.</p>
+            </div>
+
+            <div>
+                <h3>🌱 Less Food Waste</h3>
+                <p>Discounted deals help restaurants promote unsold food.</p>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- ORDER TRACKING -->
+<section id="tracking" class="new-feature-section">
+    <span class="tag">ORDER UPDATES</span>
+    <h2>Track Your Food Order 📦</h2>
+
+    <div class="feature-panel">
+        <select id="orderStage">
+            <option value="0">Order placed</option>
+            <option value="1">Restaurant is preparing</option>
+            <option value="2">Out for delivery</option>
+            <option value="3">Delivered</option>
+        </select>
+        <button onclick="showOrderStatus()">View Status</button>
+        <p id="orderStatus">Your order updates will appear here.</p>
+        <p class="note">Demo only: status changes here are not connected to a live order.</p>
+    </div>
+</section>
+
+<!-- FAVORITES -->
+<section id="favorites" class="new-feature-section">
+    <span class="tag">YOUR FAVOURITES</span>
+    <h2>Save Your Favourite Food ❤️</h2>
+
+    <div class="feature-panel">
+        <input id="favoriteFood" type="text"
+               placeholder="Enter food name">
+        <button onclick="saveFavorite()">Add Favourite</button>
+        <div id="favoriteList"></div>
+    </div>
+</section>
+
+<footer>
+    <h2>🍊 CampusBite</h2>
+    <p>Good Food. Smart Budget. Happy Campus.</p>
+    <small>Student project prototype | Sample data only</small>
+</footer>
+
+<!-- CampusBite Floating AI Assistant -->
+<div id="campusAssistantWidget">
+
+    <button id="assistantToggle"
+            type="button"
+            aria-label="Open CampusBite assistant"
+            aria-controls="assistantWindow"
+            aria-expanded="false"
+            onclick="toggleCampusAssistant()">
+        💬
+    </button>
+
+    <div id="assistantWindow" class="assistant-window" aria-label="CampusBite assistant">
+
+        <div class="assistant-header">
+            <img src="assets/campusbite-ai.png"
+                alt="CampusBite AI Buddy"
+                class="assistant-avatar">
+
+            <div>
+                <strong>CampusBite AI</strong>
+                <small>Your food buddy 🧡</small>
+            </div>
+
+            <button type="button"
+                    aria-label="Close CampusBite assistant"
+                    onclick="toggleCampusAssistant()">✕</button>
+        </div>
+
+        <div id="chatMessages" class="assistant-messages" aria-live="polite">
+            <p class="bot-message">
+                Hi! 👋 I'm your CampusBite assistant.
+                Ask me about affordable food, meals or recommendations!
+            </p>
+            <div class="assistant-prompts" aria-label="Suggested questions">
+                <button type="button" onclick="document.getElementById('assistantQuestion').value='Vegetarian food under ₹100'; askCampusAssistant()">Veg under ₹100</button>
+                <button type="button" onclick="document.getElementById('assistantQuestion').value='Suggest a filling meal'; askCampusAssistant()">Filling meal</button>
+                <button type="button" onclick="document.getElementById('assistantQuestion').value='What is a quick snack?'; askCampusAssistant()">Quick snack</button>
+            </div>
+        </div>
+
+        <div id="assistantStatus"></div>
+
+        <div class="assistant-input-area">
+            <input
+                type="text"
+                id="assistantQuestion"
+                placeholder="Ask me anything about food..."
+                aria-label="Ask CampusBite about food"
+                onkeydown="if(event.key === 'Enter') askCampusAssistant()"
+            >
+
+            <button type="button"
+                    aria-label="Send message"
+                    onclick="askCampusAssistant()">➤</button>
+        </div>
+
+    </div>
+</div>
+
+<script src="./script.js"></script>
+</body>
+</html>
+
